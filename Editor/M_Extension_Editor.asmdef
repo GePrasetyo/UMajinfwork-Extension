@@ -1,7 +1,9 @@
 {
     "name": "M_Extension_Editor",
     "rootNamespace": "Majinfwork.Extension",
-    "references": [],
+    "references": [
+        "M_Extension"
+    ],
     "includePlatforms": [
         "Editor"
     ],

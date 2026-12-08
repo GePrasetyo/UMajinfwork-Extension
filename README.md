@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-0.2.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 Editor tools for Unity projects: inspector extensions, custom drawers and editor helpers.
@@ -32,3 +32,19 @@ Every ScriptableObject field gets a foldout arrow. Open it to edit the asset's f
 **Project Settings > Majinfwork Extension** lists the types that never open inline: fields of these types, or of types deriving from them, show only the object field. Add a type with **Add Type...**. The list is saved in `ProjectSettings/MajinfworkExtension.asset`; commit it with the project.
 
 A new project starts with `TMP_FontAsset`, `VisualTreeAsset` and `StyleSheet`, whose fields are generated data.
+
+## 🏷️ Attributes
+
+Runtime types live in the `M_Extension` assembly: an assembly definition that uses them references it.
+
+- **`[MinMaxRange(min, max)]`** on a `RangedFloat` or `RangedInt` field draws a min-max slider with both values editable (`Majinfwork.Toolkit`).
+- **`[ReadOnly]`** shows a field greyed out (`Majinfwork.Toolkit`).
+- **`[StringReference(typeof(Source), "field")]`** on a string field picks its value from the `string[]` in the static field `Source.field`.
+
+```csharp
+using Majinfwork.Toolkit;
+
+[MinMaxRange(0f, 10f)] public RangedFloat spawnDelay = new RangedFloat(2f, 6f);
+[ReadOnly] public int spawnedCount;
+[StringReference(typeof(Rooms), nameof(Rooms.names))] public string room;
+```

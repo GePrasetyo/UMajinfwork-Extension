@@ -1,8 +1,8 @@
 {
   "name": "com.majingari.extension",
   "displayName": "Majinfwork Extension",
-  "version": "0.1.0",
-  "description": "Majingari editor extensions: ScriptableObject fields open inline in the Inspector, on State Graph nodes and in any UI Toolkit editor.",
+  "version": "0.2.0",
+  "description": "Majingari editor extensions: ScriptableObject fields open inline in the Inspector, on State Graph nodes and in any UI Toolkit editor; MinMaxRange, ReadOnly and StringReference attributes.",
   "unity": "6000.6",
   "unityRelease": "0f1",
   "documentationUrl": "https://github.com/GePrasetyo/UMajinfwork-Extension#readme",
