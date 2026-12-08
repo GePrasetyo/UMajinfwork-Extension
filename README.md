@@ -1,0 +1,34 @@
+# 🧩 Majinfwork - Unity Editor Extension
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square" alt="Version"/>
+</p>
+
+Editor tools for Unity projects: inspector extensions, custom drawers and editor helpers.
+
+## 🚀 Installation
+
+Package Manager > **Add package from git URL**:
+
+```
+https://github.com/GePrasetyo/UMajinfwork-Extension.git
+```
+
+## 📂 Inline ScriptableObjects
+
+Every ScriptableObject field gets a foldout arrow. Open it to edit the asset's fields in place, without selecting the asset or opening another window.
+
+- Works in the Inspector, in lists and arrays, on State Graph nodes and in any UI Toolkit editor.
+- Edits go straight to the referenced asset; the field itself still holds only the reference.
+- An asset that is already open above the field (A references B and B references A, or an asset references itself) shows no arrow, so nothing opens forever. Hover the field to see why.
+- No arrow either for an empty field, an asset with no fields to show, several selected objects with different values, or a skipped type.
+- Imported assets (such as the states baked into a State Graph) and assets in read-only packages open read-only.
+- IMGUI custom inspectors show the plain object field.
+
+### Skip list
+
+**Project Settings > Majinfwork Extension** lists the types that never open inline: fields of these types, or of types deriving from them, show only the object field. Add a type with **Add Type...**. The list is saved in `ProjectSettings/MajinfworkExtension.asset`; commit it with the project.
+
+A new project starts with `TMP_FontAsset`, `VisualTreeAsset` and `StyleSheet`, whose fields are generated data.
