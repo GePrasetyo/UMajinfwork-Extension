@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Version-0.2.0-blue?style=flat-square" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-0.3.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 Editor tools for Unity projects: inspector extensions, custom drawers and editor helpers.
@@ -48,3 +48,19 @@ using Majinfwork.Toolkit;
 [ReadOnly] public int spawnedCount;
 [StringReference(typeof(Rooms), nameof(Rooms.names))] public string room;
 ```
+
+## 🔗 Cross-Scene References
+
+Unity can't save a reference from one scene, or from an asset, to an object in another scene. Mark the field and pick the object anyway:
+
+```csharp
+using Majinfwork.CrossRef;
+
+[CrossSceneReference] public Light lamp;
+```
+
+- Works on MonoBehaviours, ScriptableObjects and State Graph states (picked on their nodes).
+- Pick an object in an open scene: it gets a `CrossSceneAnchor`, so save its scene. Only objects in a scene can be picked; a prefab or another asset from the Project window is refused.
+- At runtime `CrossSceneManager` fills the field whenever a scene loads, and the field is used as a normal reference (`lamp.transform.position`).
+- While the target's scene is closed, the field shows the object's name and scene, read from the scene file, and flags a link whose anchor isn't saved there.
+- A clone of a MonoBehaviour or asset with linked fields: call `clone.ResolveCrossSceneReferences(original)`. A State Graph state keeps its links itself, so its clones need nothing.

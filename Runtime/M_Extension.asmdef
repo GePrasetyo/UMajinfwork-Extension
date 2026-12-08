@@ -1,7 +1,9 @@
 {
     "name": "M_Extension",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "GUID:ff1f59257b3fca54c8400d4dc87ada90"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
@@ -9,6 +11,12 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.majingari.stategraph",
+            "expression": "0.3.0",
+            "define": "HAS_STATEGRAPH"
+        }
+    ],
     "noEngineReferences": false
 }

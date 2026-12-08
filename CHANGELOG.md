@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] - 2026-12-08
+
+### Added
+- Cross-scene references, moved from Majingari Framework 1.16.0 with their namespace (`Majinfwork.CrossRef`) and script GUIDs unchanged: `[CrossSceneReference]`, `CrossSceneAnchor`, `CrossSceneManager`, `CrossSceneDB`, `CrossSceneCloneExtension`.
+- `[CrossSceneReference]` on a State Graph state: the state keeps the link, so its node, the baked graph and runtime clones carry it.
+- The field names its object and scene while the scene is closed; a link records its target's scene.
+
+### Changed
+- Only an object in a scene can be picked; prefabs and other project assets are refused.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added
