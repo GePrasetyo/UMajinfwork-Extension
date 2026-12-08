@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Version-0.3.0-blue?style=flat-square" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-0.4.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 Editor tools for Unity projects: inspector extensions, custom drawers and editor helpers.
@@ -32,6 +32,15 @@ Every ScriptableObject field gets a foldout arrow. Open it to edit the asset's f
 **Project Settings > Majinfwork Extension** lists the types that never open inline: fields of these types, or of types deriving from them, show only the object field. Add a type with **Add Type...**. The list is saved in `ProjectSettings/MajinfworkExtension.asset`; commit it with the project.
 
 A new project starts with `TMP_FontAsset`, `VisualTreeAsset` and `StyleSheet`, whose fields are generated data.
+
+## 📐 Side Scale
+
+A tool in the Scene view's Tools overlay, after the Transform tool. Its gizmo is the Scale gizmo with a line out of both sides of each axis: drag a side and the object grows or shrinks on that side only, while the opposite face stays where it is.
+
+- The centre cube scales evenly, like Scale.
+- Each selected object scales on its own, whatever the Pivot/Center toggle says: a side keeps each object's own opposite face, and the centre cube scales each object around its pivot. Global/Local turns the gizmo for a multi-selection, as it does for Scale.
+- An object's faces come from its own mesh, sprite or rect, as in the Rect tool; children don't count. An object without one scales from its pivot.
+- Increment snapping (Ctrl) uses the Scale snap value. Dragging a side past the opposite face mirrors the object.
 
 ## 🏷️ Attributes
 

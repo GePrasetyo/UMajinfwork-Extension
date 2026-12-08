@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.0] - 2026-12-08
+
+### Added
+- Side Scale tool in the Tools overlay: the Scale gizmo with a line out of both sides of each axis; dragging a side scales the object from the opposite face.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added
