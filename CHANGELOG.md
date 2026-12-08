@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.0] - 2026-12-08
+
+### Added
+- Project Cleaner window (Window > Asset Management): lists possibly unused assets, with delete to the system trash, and missing scripts, missing prefabs and broken references. Skipped folders and file types are set per project.
+
 ## [0.5.0] - 2026-12-08
 
 ### Added

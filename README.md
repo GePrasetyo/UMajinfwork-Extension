@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=flat-square" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-0.6.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 Editor tools for Unity projects: inspector extensions, custom drawers and editor helpers.
@@ -41,6 +41,16 @@ A tool in the Scene view's Tools overlay, after the Transform tool. Its gizmo is
 - Each selected object scales on its own, whatever the Pivot/Center toggle says: a side keeps each object's own opposite face, and the centre cube scales each object around its pivot. Global/Local turns the gizmo for a multi-selection, as it does for Scale.
 - An object's faces come from its own mesh, sprite or rect, as in the Rect tool; children don't count. An object without one scales from its pivot.
 - Increment snapping (Ctrl) uses the Scale snap value. Dragging a side past the opposite face mirrors the object.
+
+## 🧹 Project Cleaner
+
+**Window > Asset Management > Project Cleaner** lists assets that look unused and references that are broken.
+
+- **Find Possibly Unused Assets** lists assets in `Assets` that nothing else in the project references, by object field or by GUID in a text asset (Addressables entries, `AssetReference` fields and build scene lists count). An asset that code loads only by path or name shows up too, so check before deleting.
+- Tick assets and press **Delete** to move them to the system trash. Unity's Undo can't bring them back; the trash can.
+- **Find Missing References** lists missing scripts, missing prefabs and fields that point at deleted assets, in scenes, prefabs and Unity's own asset files. Scenes are read without changing what's open.
+- Click a result to select it in the Project window. Double-click opens it; for a scene or prefab it also selects the object with the problem.
+- **Excluded Folders** in the toolbar, or **Project Settings > Majinfwork Extension > Project Cleaner**, sets the folders and file types both searches skip. A folder name skips every folder with that name; a path from `Assets` skips that one folder. The lists are saved in `ProjectSettings/MajinfworkProjectCleaner.asset`.
 
 ## 🏷️ Attributes
 
