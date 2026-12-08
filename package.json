@@ -1,8 +1,8 @@
 {
   "name": "com.majingari.extension",
   "displayName": "Majinfwork Extension",
-  "version": "0.4.0",
-  "description": "Majingari editor extensions: ScriptableObject fields open inline in the Inspector, on State Graph nodes and in any UI Toolkit editor; cross-scene references; a Side Scale tool that scales from one side; MinMaxRange, ReadOnly and StringReference attributes.",
+  "version": "0.5.0",
+  "description": "Majingari editor extensions: ScriptableObject fields open inline in the Inspector, on State Graph nodes and in any UI Toolkit editor; cross-scene references; a Side Scale tool that scales from one side; MinMaxRange, ReadOnly, StringReference, ConditionalField and ButtonMethod attributes.",
   "unity": "6000.6",
   "unityRelease": "0f1",
   "documentationUrl": "https://github.com/GePrasetyo/UMajinfwork-Extension#readme",

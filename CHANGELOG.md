@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-12-08
+
+### Added
+- `[ConditionalField]`: shows a field only while another field is set, or equals given values. Works with the field's other attributes and drawers.
+- `[ButtonMethod]`: a button in a MonoBehaviour's Inspector that calls the method on every selected object, with Undo, draw order, play-mode visibility and parameter fields.
+
 ## [0.4.0] - 2026-12-08
 
 ### Added

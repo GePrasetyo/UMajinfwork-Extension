@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Version-0.4.0-blue?style=flat-square" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 Editor tools for Unity projects: inspector extensions, custom drawers and editor helpers.
@@ -49,6 +49,15 @@ Runtime types live in the `M_Extension` assembly: an assembly definition that us
 - **`[MinMaxRange(min, max)]`** on a `RangedFloat` or `RangedInt` field draws a min-max slider with both values editable (`Majinfwork.Toolkit`).
 - **`[ReadOnly]`** shows a field greyed out (`Majinfwork.Toolkit`).
 - **`[StringReference(typeof(Source), "field")]`** on a string field picks its value from the `string[]` in the static field `Source.field`.
+- **`[ConditionalField(nameof(other))]`** shows a field only while `other` is set: a true bool, an assigned object, a number or enum that isn't 0, a string that isn't empty (`Majinfwork.Toolkit`).
+  - Extra values show it only while `other` equals one of them; `inverse: true` flips the test.
+  - `other` is a field next to this one, so it works inside nested classes and list elements. Several on one field must all hold, and a list or array hides as a whole.
+  - It works together with the field's other attributes and with inline ScriptableObjects.
+- **`[ButtonMethod]`** on a method of a MonoBehaviour adds a button to the component's Inspector (`Majinfwork.Toolkit`).
+  - A click calls the method on every selected object, with Undo; a returned value is logged.
+  - `ButtonMethodDrawOrder.BeforeInspector` puts the button above the fields. `PlayModeVisibility.PlayMode` or `EditMode` shows it only then.
+  - Parameters get fields: numbers, strings, bools, vectors, colours, bounds, curves, gradients, enums and objects.
+  - Components with a custom editor of their own get no buttons.
 
 ```csharp
 using Majinfwork.Toolkit;
@@ -56,6 +65,13 @@ using Majinfwork.Toolkit;
 [MinMaxRange(0f, 10f)] public RangedFloat spawnDelay = new RangedFloat(2f, 6f);
 [ReadOnly] public int spawnedCount;
 [StringReference(typeof(Rooms), nameof(Rooms.names))] public string room;
+
+public bool useDamage;
+[ConditionalField(nameof(useDamage))] public float damage;
+[ConditionalField(nameof(mode), false, Mode.Fire)] public float burn;
+
+[ButtonMethod] private void Spawn() { }
+[ButtonMethod(PlayModeVisibility.PlayMode)] private void SpawnAt(Vector3 position) { }
 ```
 
 ## 🔗 Cross-Scene References
